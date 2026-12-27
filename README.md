@@ -1,13 +1,19 @@
 # BatteryBrain
-Improve the Current Phone's Battery Remaining Time Algorithm using Machine Learning and Battery Drainage/ Concepts. using machine learning to improve the accuracy and credibility of its battery-life predictions on the current Android. #AndroidDevChallenge
 
+BatteryBrain is an Android prototype that estimates how long a phone battery may last under a user's typical usage. It was developed for the Android Developer Challenge.
 
-![Image of AndroidDevChallenge](https://github.com/goyaljai/BatteryBrain/blob/master/androidDevChallenge.png)
+## Explore the prototype
 
+The app collects observations about battery state and device usage. It explores whether nearby historical observations can provide a useful remaining-time estimate. A second goal is to help users decide how much to charge before a trip.
 
-Battery Brain is an Android Application which analyses the User’s Behaviour and Tries to Predict using Supervised machine learning algorithm and Survival Analysis the remaining time that the battery will last. 
+- [Android application](app/) contains the UI, battery service and local data model.
+- [Battery prediction code](app/src/main/java/com/example/batterylifepredection/KNNFinder.java) contains nearest-neighbor logic.
+- [Project proposal](Jai%20Goyal%20-%20Battery%20Brain%20-%20Cover%20Letter.pdf) describes the broader experiment.
 
-It will also show how much the user has to charge the phone in order to achieve the current goal that he can set (whether he is travelling or going to a place where the user cannot charge the phone).
-We will make the data for our algorithm by using dumpsys batterystats, battery-historian, our own generating logs for analysing the variable feature sets like Wifi, Bluetooth, GPS, 2G/3G/4G, Screen, Battery Temperature,On Call, Latitude, Longitude, Hotspot, Data packets Transfer etc.
+The proposed signals include screen activity, network usage, battery temperature and charging state. The accuracy of the estimate depends on the recorded data and has no published benchmark here.
 
-![Image where our app will focus](https://github.com/goyaljai/BatteryBrain/blob/master/Screenshot_20191130-113425.png)
+## Open the project
+
+Open the repository in Android Studio and sync the included Gradle project. Historical Android build dependencies may need a compatible JDK and SDK. Inspect the [manifest](app/src/main/AndroidManifest.xml) before testing on a device.
+
+![BatteryBrain prototype](Screenshot_20191130-113425.png)
